@@ -58,6 +58,10 @@ pub fn newer(remote: &str, local: &str) -> bool {
 }
 
 pub fn check() -> Option<Update> {
+    // This derivative must never replace itself with an upstream Leila release.
+    if REPO == "tshadofr/Leila" {
+        return None;
+    }
     let url = format!("https://api.github.com/repos/{REPO}/releases/latest");
     let mut response = download::agent()
         .get(&url)
@@ -115,6 +119,9 @@ pub fn clean_up() {
 }
 
 pub fn install(app: &AppHandle) -> Result<PathBuf, String> {
+    if REPO == "tshadofr/Leila" {
+        return Err("IVlime 2 updates are not published yet.".into());
+    }
     let update = check().ok_or("No update found.")?;
     let exe = std::env::current_exe().map_err(|e| e.to_string())?;
     let fresh = exe.with_extension("new.exe");

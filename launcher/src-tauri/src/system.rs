@@ -208,7 +208,7 @@ pub fn estimate(specs: &Specs, measured: Option<Measured>) -> Estimate {
         ));
     }
     if gpu.vram_mb > 0 && gpu.vram_mb < 8000 {
-        notes.push("Under 8 GB of video memory. Textures will load slower.".into());
+        notes.push("Under 8 GB is experimental. The lowest target is 6 GB RTX; texture streaming may stall and no FPS target is certified.".into());
     }
     notes.push("Your CPU limits the frame rate more than graphics settings do.".into());
     notes.push("The game runs at 30 fps at most.".into());
@@ -226,7 +226,7 @@ pub fn estimate(specs: &Specs, measured: Option<Measured>) -> Estimate {
     } else {
         ("medium", "series-s")
     };
-    let dlss = if series.is_some() { "quality" } else { "off" };
+    let dlss = if series.is_some() && gpu.vram_mb < 8000 { "performance" } else if series.is_some() && gpu.vram_mb <= 8192 { "balanced" } else if series.is_some() { "quality" } else { "off" };
     let (preset, console) = if other_card { ("low", "series-s") } else { (preset, console) };
 
     let (score, label, fps, basis) = if let Some(m) = &measured {
@@ -306,6 +306,9 @@ mod tests {
         amd.gpu.as_mut().unwrap().vendor = "AMD".into();
         let e = estimate(&amd, None);
         assert_eq!((e.label.as_str(), e.dlss.as_str(), e.console.as_str()), ("Untested", "off", "series-s"));
+        let six_gb = pc("NVIDIA GeForce RTX 2060", 6144, 12, 16384);
+        let e = estimate(&six_gb, None);
+        assert_eq!((e.preset.as_str(), e.console.as_str(), e.dlss.as_str()), ("low", "series-s", "performance"));
     }
 
     #[test]

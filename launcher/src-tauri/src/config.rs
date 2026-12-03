@@ -121,10 +121,10 @@ impl Default for Options {
             preset: "medium".into(),
             console: "series-s".into(),
             resolution: "1440".into(),
-            dlss: "quality".into(),
+            dlss: "balanced".into(),
             frame_gen: "off".into(),
             frame_gen_x: 2,
-            fps_cap: 0,
+            fps_cap: 30,
             water_light: true,
             ambient: 0.8,
             watchdog_off: true,
@@ -149,21 +149,36 @@ pub struct Config {
 
 impl Default for Config {
     fn default() -> Self {
-        Config { game_dir: None, install_dir: default_install_dir(), options: Options::default(), preloaded: None }
+        Config { game_dir: local_game_dir(), install_dir: default_install_dir(), options: Options::default(), preloaded: None }
     }
 }
 
+fn local_game_dir() -> Option<PathBuf> {
+    // Development builds can supply a local default without embedding a user's path in releases.
+    let path = PathBuf::from(std::env::var_os("IVLIME_GAME_DIR")?);
+    path.join(GAME_EXE).is_file().then_some(path)
+}
+
 fn default_install_dir() -> PathBuf {
-    std::env::var_os("LOCALAPPDATA").map(PathBuf::from).unwrap_or_else(|| PathBuf::from(".")).join("Leila")
+    std::env::var_os("LOCALAPPDATA").map(PathBuf::from).unwrap_or_else(|| PathBuf::from(".")).join("IVlime2")
 }
 
 fn config_path() -> PathBuf {
-    std::env::var_os("APPDATA").map(PathBuf::from).unwrap_or_else(|| PathBuf::from(".")).join("Leila").join("config.json")
+    std::env::var_os("APPDATA").map(PathBuf::from).unwrap_or_else(|| PathBuf::from(".")).join("IVlime2").join("config.json")
 }
 
 impl Config {
     pub fn load() -> Config {
-        std::fs::read_to_string(config_path()).ok().and_then(|t| serde_json::from_str(&t).ok()).unwrap_or_default()
+        if let Some(config) = std::fs::read_to_string(config_path()).ok().and_then(|t| serde_json::from_str(&t).ok()) {
+            return config;
+        }
+        let mut config = Config::default();
+        let estimate = crate::system::estimate(&crate::system::specs(), None);
+        config.options.preset = estimate.preset.clone();
+        config.options.graphics = Graphics::preset(&estimate.preset);
+        config.options.console = estimate.console;
+        config.options.dlss = estimate.dlss;
+        config
     }
 
     pub fn save(&self) -> Result<(), String> {

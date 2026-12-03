@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { Cpu, FolderOpen, Gauge, Info, MemoryStick, Monitor, Mountain, RefreshCw, Sparkles, SunMedium, Wand2, Wrench } from "lucide-react";
 import { useState } from "react";
-import logo from "../assets/logo.png";
+import logo from "../assets/ivlime2.svg";
 import { Graphics, Options, Report, View } from "../lib/api";
 
 const TABS = [
@@ -11,7 +11,7 @@ const TABS = [
   { id: "light", name: "Light and shadows", icon: SunMedium },
   { id: "effects", name: "Effects", icon: Wand2 },
   { id: "engine", name: "Engine", icon: Wrench },
-  { id: "about", name: "About Leila", icon: Info },
+  { id: "about", name: "About IVlime 2", icon: Info },
 ];
 
 const PRESETS = [
@@ -399,14 +399,14 @@ export function Settings({
               {tab === "about" && (
                 <>
                   <div className="about-brand panel">
-                    <img src={logo} alt="Leila" className="brand-icon" />
+                    <img src={logo} alt="IVlime 2" className="brand-icon" />
                     <h3>
                       Your build.
                       <br />
                       <span className="sunset">Your PC.</span>
                     </h3>
-                    <p>Made by tshado.</p>
-                    <span className="pill">LEILA 0.1</span>
+                    <p>IVlime 2, based on Leila by tshado.</p>
+                    <span className="pill">IVLIME 2 PREVIEW</span>
                   </div>
                   <Card title="Credits">
                     <button className="settings-link" onClick={onCredits}>
@@ -414,7 +414,7 @@ export function Settings({
                     </button>
                   </Card>
                   <p className="muted about-fineprint">
-                    Leila does not provide the game or any of its files. Rockstar Games and Take-Two Interactive are the registered owners of Grand Theft Auto and all related marks. Leila is not affiliated with, endorsed by or connected to them.
+                    IVlime 2 does not provide the game or any of its files. Rockstar Games and Take-Two Interactive are the registered owners of Grand Theft Auto and all related marks. IVlime 2 is not affiliated with, endorsed by or connected to them.
                   </p>
                 </>
               )}

@@ -1,6 +1,6 @@
 import { FolderPlus, Play } from "lucide-react";
 import { CSSProperties, PointerEvent, useRef } from "react";
-import logo from "../assets/logo.png";
+import logo from "../assets/ivlime2.svg";
 
 const cover = Object.values(import.meta.glob<string>("../assets/local/cover.*", { eager: true, query: "?url", import: "default" }))[0];
 

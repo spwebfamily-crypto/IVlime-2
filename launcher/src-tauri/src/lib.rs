@@ -75,7 +75,7 @@ fn set_install_dir(path: String, shared: State<Arc<Shared>>) -> Result<View, Str
     let mut cfg = Config::load();
     let dir = PathBuf::from(path);
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-    cfg.install_dir = if dir.file_name().is_some_and(|n| n.eq_ignore_ascii_case("leila")) { dir } else { dir.join("Leila") };
+    cfg.install_dir = if dir.file_name().is_some_and(|n| n.eq_ignore_ascii_case("IVlime2")) { dir } else { dir.join("IVlime2") };
     cfg.preloaded = None;
     cfg.save()?;
     Ok(view(&shared))
@@ -86,7 +86,7 @@ fn save_options(options: Options, shared: State<Arc<Shared>>) -> Result<View, St
     let mut cfg = Config::load();
     cfg.options = options;
     cfg.save()?;
-    let _ = game_settings::apply(&cfg.data_dir(), &cfg.options);
+    game_settings::apply(&cfg.data_dir(), &cfg.options)?;
     Ok(view(&shared))
 }
 
@@ -103,6 +103,9 @@ fn recommended() -> Options {
     o.graphics = Graphics::preset(&e.preset);
     o.console = e.console.clone();
     o.dlss = e.dlss.clone();
+    o.frame_gen = "off".into();
+    o.frame_gen_x = 2;
+    o.fps_cap = 30;
     o
 }
 
@@ -215,5 +218,5 @@ pub fn run() {
             install_update
         ])
         .run(tauri::generate_context!())
-        .expect("error while running Leila");
+        .expect("error while running IVlime 2");
 }

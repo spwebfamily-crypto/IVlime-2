@@ -258,7 +258,11 @@ fn play(app: &AppHandle, shared: &Shared, cfg: &Config, specs: &system::Specs, g
     let mut restarted = false;
     loop {
         let first = !mark.exists();
-        let (_, log) = log_file(cfg, "game")?;
+        let (_, mut log) = log_file(cfg, "game")?;
+        writeln!(log, "ivlime2 requested console={} dlss={} frame_gen={} frame_gen_x={} fps_cap={} vram_mb={} ram_mb={}",
+            cfg.options.console, cfg.options.dlss, cfg.options.frame_gen, cfg.options.frame_gen_x,
+            cfg.options.fps_cap, specs.gpu.as_ref().map_or(0, |g| g.vram_mb), specs.ram_mb)
+            .map_err(|e| e.to_string())?;
         let err = log.try_clone().map_err(|e| e.to_string())?;
         let mut cmd = command(cfg, specs, &exe);
         if first && !restarted {
@@ -295,7 +299,7 @@ fn play(app: &AppHandle, shared: &Shared, cfg: &Config, specs: &system::Specs, g
         }
         if first && !restarted && mark.exists() {
             restarted = true;
-            let _ = game_settings::apply(&cfg.data_dir(), &cfg.options);
+            game_settings::apply(&cfg.data_dir(), &cfg.options)?;
             emit_status(app, "preparing", "Restarting once after the first start");
             std::thread::sleep(std::time::Duration::from_secs(3));
             continue;
@@ -363,7 +367,7 @@ fn steps(app: &AppHandle, shared: &Shared) -> Result<(), String> {
     }
 
     emit_progress(app, "settings", "Applying your settings", String::new(), 0, 0);
-    let _ = game_settings::apply(&cfg.data_dir(), &cfg.options);
+    game_settings::apply(&cfg.data_dir(), &cfg.options)?;
 
     let version = engine::version().unwrap_or_default();
     let translator = engine::translator().unwrap_or_default();
@@ -381,7 +385,7 @@ fn steps(app: &AppHandle, shared: &Shared) -> Result<(), String> {
 
     emit_progress(app, "game", "Starting the game", String::new(), 0, 0);
     play(app, shared, &cfg, &specs, &game_dir)?;
-    let _ = game_settings::apply(&cfg.data_dir(), &cfg.options);
+    game_settings::apply(&cfg.data_dir(), &cfg.options)?;
     Ok(())
 }
 

@@ -80,12 +80,12 @@ export default function App() {
   };
 
   const pickDirectory = async () => {
-    const dir = await open({ directory: true, title: "Where should Leila keep the engine, shaders and game data?" });
+    const dir = await open({ directory: true, title: "Where should IVlime 2 keep the engine, shaders and game data?" });
     if (typeof dir !== "string") return;
     try {
       const v = await api.setInstallDir(dir);
       setView(v);
-      setNotice(`Leila now installs to ${v.config.installDir}`);
+      setNotice(`IVlime 2 now installs to ${v.config.installDir}`);
     } catch (e) {
       setNotice(String(e));
     }
@@ -172,7 +172,7 @@ export default function App() {
             <div className="dialog-body">
               <p>Pick the folder with game_scarlett_master.exe.</p>
               <div className="folder-guide">{"Your game folder /   <- select this folder\n  game_scarlett_master.exe\n  the rest of the game's files"}</div>
-              <p className="muted">Leila does not include the game. Use your own copy.</p>
+              <p className="muted">IVlime 2 does not include the game. Use your own copy.</p>
               {buildError && <p className="inline-notice error">{buildError}</p>}
               <button className="primary-button" onClick={() => void pickBuild()}>
                 <FolderSearch size={15} /> Choose folder

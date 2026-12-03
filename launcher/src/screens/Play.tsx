@@ -1,7 +1,7 @@
 import { ArrowUpRight, Gauge, Gamepad2, ListChecks, Square } from "lucide-react";
 import { motion } from "motion/react";
 import { GlowCard } from "../components/GlowCard";
-import logo from "../assets/logo.png";
+import logo from "../assets/ivlime2.svg";
 import { LaunchCard } from "../components/LaunchCard";
 import { Progress, Status, View } from "../lib/api";
 
@@ -38,7 +38,7 @@ export function Play({
   const preset = o.preset === "custom" ? "Custom" : o.preset.charAt(0).toUpperCase() + o.preset.slice(1);
 
   const hint = !view.engineBundled
-    ? "This copy of Leila was built without the engine."
+    ? "This copy of IVlime 2 was built without the engine."
     : running
       ? status.message
       : preparing
@@ -63,7 +63,7 @@ export function Play({
             <div className="home-brand-line">
               <img src={logo} alt="" />
               <span>
-                Welcome to <b>Leila</b>
+                Welcome to <b>IVlime 2</b>
               </span>
             </div>
             <h1 className="home-banner-title">{running ? "Playing" : preparing ? progress?.label ?? "Getting ready" : hasBuild ? "Ready to play" : "Add your build"}</h1>

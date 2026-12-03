@@ -47,7 +47,7 @@ pub fn ready(install: &Path) -> bool {
 
 pub fn unpack(install: &Path) -> Result<bool, String> {
     if !bundled() {
-        return Err("This build of Leila has no engine inside it.".into());
+        return Err("This build of IVlime 2 has no engine inside it.".into());
     }
     let root = dir(install);
     // The game window's icon (the engine takes `leila.ico` from beside itself), written whenever it

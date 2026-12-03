@@ -107,10 +107,10 @@ pub fn checks() -> Vec<Check> {
     let windows_ok = specs.os_build >= 19041;
     out.push(check("windows", "Windows 10 2004 or newer", windows_ok, true, specs.os.clone(), None));
 
-    let gpu_ok = specs.gpu.as_ref().is_some_and(|g| g.vram_mb >= 3500);
+    let gpu_ok = specs.gpu.as_ref().is_some_and(|g| g.vendor == "NVIDIA" && g.name.to_uppercase().contains("RTX") && g.vram_mb >= 6000);
     out.push(check(
         "gpu",
-        "DirectX 12 graphics card",
+        "NVIDIA RTX card with at least 6 GB VRAM (6 GB experimental)",
         gpu_ok,
         true,
         specs.gpu.as_ref().map(|g| format!("{} ({} GB)", g.name, (g.vram_mb + 512) / 1024)).unwrap_or_else(|| "No graphics card found".into()),
@@ -159,7 +159,7 @@ pub fn checks() -> Vec<Check> {
     let engine_ok = engine::ready(&cfg.install_dir);
     out.push(check(
         "engine",
-        "Leila engine",
+        "IVlime 2 engine",
         engine_ok,
         true,
         if engine_ok { "Unpacked" } else if engine::bundled() { "Unpacked on the next launch" } else { "Missing from this build" },

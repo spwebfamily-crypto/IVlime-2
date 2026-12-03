@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Leila",
-  "version": "1.0.0",
-  "identifier": "dev.tshado.leila",
+  "productName": "IVlime 2",
+  "version": "0.1.0",
+  "identifier": "crypto.spwebfamily.ivlime2",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1430",
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "Leila",
+        "title": "IVlime 2",
         "width": 1180,
         "height": 740,
         "minWidth": 1000,

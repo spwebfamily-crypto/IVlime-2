@@ -19,7 +19,7 @@ const CHUNK: u64 = 4 * 1024 * 1024;
 
 pub fn agent() -> ureq::Agent {
     ureq::Agent::config_builder()
-        .user_agent("Leila")
+        .user_agent("IVlime-2")
         .timeout_global(Some(std::time::Duration::from_secs(120)))
         .build()
         .into()

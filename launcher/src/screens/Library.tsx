@@ -1,7 +1,7 @@
 import { ArrowUpRight, FolderCog, FolderOpen, FolderPlus, HardDrive, ListChecks, MoreHorizontal, Play, Plus, Users } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
-import logo from "../assets/logo.png";
+import logo from "../assets/ivlime2.svg";
 import { GlowCard } from "../components/GlowCard";
 import { SocialLinks } from "../components/SocialLinks";
 import { Status, View } from "../lib/api";
@@ -167,7 +167,7 @@ export function Library({
       </div>
 
       <p className="muted about-fineprint library-fineprint">
-        We don't provide the game or its files. Rockstar Games are the registered owners. Leila is not affiliated with them.
+        We don't provide the game or its files. Rockstar Games are the registered owners. IVlime 2 is not affiliated with them.
       </p>
     </div>
   );
