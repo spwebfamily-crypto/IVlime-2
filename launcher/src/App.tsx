@@ -113,7 +113,7 @@ export default function App() {
   };
 
   return (
-    <MotionConfig reducedMotion="never">
+    <MotionConfig reducedMotion="user">
       <div className="relative flex h-screen select-none flex-col overflow-hidden text-[var(--fg)]">
         <Backdrop />
         <ButtonEffects />

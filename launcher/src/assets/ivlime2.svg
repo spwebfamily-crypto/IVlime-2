@@ -1,12 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="IVlime 2">
   <defs>
-    <linearGradient id="g" x2="1" y2="1">
-      <stop stop-color="#1b3135"/>
-      <stop offset="1" stop-color="#0a1018"/>
-    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e8ff7a"/><stop offset="1" stop-color="#69d62d"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   </defs>
-  <rect x="3" y="3" width="122" height="122" rx="25" fill="url(#g)" stroke="#65e0b0" stroke-width="4"/>
-  <path d="M22 30h10v67H22zm25 0 18 47 18-47h11L70 97H60L36 30z" fill="#effff8"/>
-  <circle cx="99" cy="91" r="13" fill="#65e0b0"/>
-  <text x="99" y="97" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#0a1018">2</text>
+  <rect x="2" y="2" width="124" height="124" rx="19" fill="#030b08" stroke="#477d36" stroke-width="2"/>
+  <path d="M16 31h96M16 97h96" stroke="#447b34" stroke-width="1" opacity=".8"/>
+  <path d="M22 18v92M106 18v92" stroke="#447b34" stroke-width="1" opacity=".55"/>
+  <circle cx="64" cy="64" r="43" fill="#0a1c0e" stroke="url(#edge)" stroke-width="5" filter="url(#glow)"/>
+  <circle cx="64" cy="64" r="34" fill="none" stroke="#b6f35d" stroke-width="1.5" opacity=".85"/>
+  <path d="M64 30v19M64 79v19M30 64h19M79 64h19M40 40l13 13M75 75l13 13M88 40 75 53M53 75 40 88" stroke="#8ed843" stroke-width="1.5" opacity=".75"/>
+  <circle cx="64" cy="64" r="18" fill="#07130a" stroke="#d6ff75" stroke-width="2"/>
+  <path d="M56 57v14m6-14 4 14 4-14" fill="none" stroke="#eaff9b" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M15 12h16M15 12v16M113 100v16H97" stroke="#b9f465" stroke-width="3"/>
 </svg>

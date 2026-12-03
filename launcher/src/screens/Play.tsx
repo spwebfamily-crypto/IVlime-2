@@ -1,26 +1,13 @@
-import { ArrowUpRight, Gauge, Gamepad2, ListChecks, Square } from "lucide-react";
-import { motion } from "motion/react";
-import { GlowCard } from "../components/GlowCard";
+import { ArrowRight, Check, ChevronRight, FolderOpen, Gauge, ListChecks, Play as PlayIcon, Square } from "lucide-react";
 import logo from "../assets/ivlime2.svg";
-import { LaunchCard } from "../components/LaunchCard";
 import { Progress, Status, View } from "../lib/api";
 
-const heroArt = Object.values(import.meta.glob<string>("../assets/local/hero.*", { eager: true, query: "?url", import: "default" }))[0];
+const upscaler: Record<string, string> = {
+  off: "Native", dlaa: "DLAA", quality: "DLSS Quality",
+  balanced: "DLSS Balanced", performance: "DLSS Performance",
+};
 
-const UPSCALER: Record<string, string> = { off: "Native", dlaa: "DLAA", quality: "DLSS Quality", balanced: "DLSS Balanced", performance: "DLSS Performance" };
-
-const rise = (delay: number) => ({ initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, delay, type: "spring" as const } });
-
-export function Play({
-  view,
-  status,
-  progress,
-  onLibrary,
-  onSettings,
-  onPrerequisites,
-  onLaunch,
-  onStop,
-}: {
+export function Play({ view, status, progress, onLibrary, onSettings, onPrerequisites, onLaunch, onStop }: {
   view: View;
   status: Status;
   progress: Progress | null;
@@ -30,84 +17,70 @@ export function Play({
   onLaunch: () => void;
   onStop: () => void;
 }) {
-  const o = view.config.options;
+  const options = view.config.options;
   const hasBuild = Boolean(view.config.gameDir);
   const running = status.state === "running";
   const preparing = status.state === "preparing";
-  const pct = progress && progress.total > 0 ? Math.min(100, (progress.current / progress.total) * 100) : null;
-  const preset = o.preset === "custom" ? "Custom" : o.preset.charAt(0).toUpperCase() + o.preset.slice(1);
-
+  const busy = running || preparing;
+  const percent = progress && progress.total > 0 ? Math.min(100, Math.round(progress.current / progress.total * 100)) : null;
+  const title = running ? "SYSTEM ONLINE" : preparing ? "INITIALIZING" : hasBuild ? "READY TO PLAY" : "CONNECT YOUR BUILD";
   const hint = !view.engineBundled
-    ? "This copy of IVlime 2 was built without the engine."
-    : running
-      ? status.message
-      : preparing
-        ? progress?.detail || progress?.label || status.message
-        : status.state === "error"
-          ? status.message
-          : !hasBuild
-            ? "Add your build in the Library first."
-            : view.config.preloaded == null
-              ? "The first launch builds shaders. This takes a while."
-              : "Ready";
-
-  const label = running ? "Running" : preparing ? (pct != null ? `${pct.toFixed(0)}%` : progress?.label ?? "Getting ready") : hasBuild ? "Launch" : "Add build";
+    ? "This build needs the engine to launch the game."
+    : running ? status.message
+    : preparing ? progress?.detail || progress?.label || status.message
+    : status.state === "error" ? status.message
+    : !hasBuild ? "Choose your game folder in Library to get started."
+    : view.config.preloaded == null ? "First launch prepares shaders and can take a while."
+    : "Everything is in place. Press play when you're ready.";
 
   return (
-    <div className="page home-page">
+    <div className="page citrus-home">
+      <header className="citrus-page-header">
+        <div className="citrus-eyebrow"><span className="citrus-eyebrow-dot" /> IVLIME // RUNTIME STATUS <span className="citrus-eyebrow-line" /></div>
+        <span className="citrus-edition">BUILD 02 // SYSTEM READY</span>
+      </header>
 
-      <motion.div className="home-banner-wrap" {...rise(0.1)}>
-        <div className="home-banner-glow" />
-        <GlowCard className="home-banner" beam>
-          <div className="home-banner-wrapper">
-            <div className="home-brand-line">
-              <img src={logo} alt="" />
-              <span>
-                Welcome to <b>IVlime 2</b>
-              </span>
-            </div>
-            <h1 className="home-banner-title">{running ? "Playing" : preparing ? progress?.label ?? "Getting ready" : hasBuild ? "Ready to play" : "Add your build"}</h1>
-            {(running || preparing) && (
-              <div className="home-banner-actions">
-                <button className="home-stop" onClick={onStop}>
-                  <Square size={12} fill="currentColor" /> {preparing ? "Cancel" : "Stop"}
-                </button>
-              </div>
-            )}
-            <span className={`home-banner-hint ${status.state === "error" ? "error" : ""}`}>{hint}</span>
+      <section className="citrus-hero" aria-labelledby="citrus-title">
+        <div className="citrus-hero-copy">
+          <div className="citrus-hero-brand"><img src={logo} alt="" /><span>IVlime <b>2</b></span></div>
+          <p className="citrus-hero-kicker">GRAPHICS TRANSLATION // ENGINE CONTROL</p>
+          <h1 id="citrus-title">{title}</h1>
+          <p className={`citrus-hero-hint ${status.state === "error" ? "is-error" : ""}`} role={status.state === "error" ? "alert" : undefined}>{hint}</p>
+          {preparing && <div className="citrus-progress" aria-label="Launch preparation progress"><span style={{ width: `${percent ?? 25}%` }} /></div>}
+          <div className="citrus-hero-actions">
+            <button className="citrus-play-button" disabled={!view.engineBundled || busy} onClick={hasBuild ? onLaunch : onLibrary}>
+              {hasBuild ? <PlayIcon size={20} fill="currentColor" /> : <FolderOpen size={20} />}
+              {preparing ? percent != null ? `Preparing ${percent}%` : "Preparing" : running ? "Running" : hasBuild ? "Launch game" : "Add build"}
+              <ArrowRight size={19} />
+            </button>
+            {busy && <button className="citrus-stop-button" onClick={onStop}><Square size={13} fill="currentColor" /> {preparing ? "Cancel" : "Stop"}</button>}
           </div>
-        </GlowCard>
-        {heroArt && <img className="home-banner-art" src={heroArt} alt="" />}
-        <div className="home-launch-card">
-          <LaunchCard
-            mode={running ? "running" : preparing ? "busy" : hasBuild ? "launch" : "add"}
-            percent={pct}
-            label={label.toUpperCase()}
-            disabled={!view.engineBundled || running || preparing}
-            onClick={hasBuild ? onLaunch : onLibrary}
-          />
         </div>
-      </motion.div>
+        <div className="citrus-hero-art" aria-hidden="true">
+          <div className="citrus-lemon"><div className="citrus-lemon-core" /></div>
+          <div className="citrus-art-stamp">IV // 02</div>
+        </div>
+        <span className="citrus-hero-index">01 / EXECUTE</span>
+      </section>
 
-      <motion.div className="home-strip" {...rise(0.2)}>
-        <Stat icon={<Gamepad2 size={16} />} value={hasBuild ? "Added" : "Not added"} label="Your build" sub={hasBuild ? "Change it in the Library" : "Add it in the Library"} tone={hasBuild ? "good" : "warn"} onClick={onLibrary} />
-        <Stat icon={<Gauge size={16} />} value={preset} label="Graphics" sub={`${o.console === "series-x" ? "Series X" : "Series S"} / ${UPSCALER[o.dlss] ?? o.dlss}`} onClick={onSettings} />
-        <Stat icon={<ListChecks size={16} />} value="Check" label="Prerequisites" sub="Drivers, runtime, memory and space" onClick={onPrerequisites} />
-      </motion.div>
+      <section className="citrus-dashboard" aria-label="Quick setup">
+        <button className="citrus-tile" onClick={onLibrary}>
+          <span className="citrus-tile-icon"><FolderOpen size={21} /></span>
+          <span className="citrus-tile-copy"><small>YOUR GAME</small><strong>{hasBuild ? "Build connected" : "Add your build"}</strong><em>{hasBuild ? "Manage game files" : "Select a game folder"}</em></span>
+          {hasBuild ? <Check className="citrus-tile-arrow" size={19} /> : <ChevronRight className="citrus-tile-arrow" size={20} />}
+        </button>
+        <button className="citrus-tile" onClick={onSettings}>
+          <span className="citrus-tile-icon"><Gauge size={21} /></span>
+          <span className="citrus-tile-copy"><small>PERFORMANCE</small><strong>{options.preset === "custom" ? "Custom" : options.preset} graphics</strong><em>{options.console === "series-x" ? "Series X" : "Series S"} · {upscaler[options.dlss] ?? options.dlss}</em></span>
+          <ChevronRight className="citrus-tile-arrow" size={20} />
+        </button>
+        <button className="citrus-tile" onClick={onPrerequisites}>
+          <span className="citrus-tile-icon"><ListChecks size={21} /></span>
+          <span className="citrus-tile-copy"><small>GOOD TO GO?</small><strong>Check your setup</strong><em>Drivers, runtime and storage</em></span>
+          <ChevronRight className="citrus-tile-arrow" size={20} />
+        </button>
+      </section>
+      <footer className="citrus-home-footer"><span>MAKE EVERY FRAME COUNT // IVLIME CORE</span><span>IVLIME 2 · {view.appVersion}</span></footer>
     </div>
-  );
-}
-
-function Stat({ icon, value, label, sub, tone, onClick }: { icon: React.ReactNode; value: string; label: string; sub: string; tone?: string; onClick: () => void }) {
-  return (
-    <button className={`home-stat ${tone ? `tone-${tone}` : ""}`} onClick={onClick}>
-      <span className="home-stat-icon">{icon}</span>
-      <div>
-        <strong>{value}</strong>
-        <span>{label}</span>
-        <small>{sub}</small>
-      </div>
-      <ArrowUpRight size={14} className="home-stat-go" />
-    </button>
   );
 }

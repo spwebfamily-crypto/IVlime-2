@@ -6,10 +6,10 @@ export function TitleBar() {
   return (
     <div
       data-tauri-drag-region
-      className="relative z-50 flex h-8 shrink-0 select-none items-center justify-end border-b border-white/5 bg-black/20 px-2 backdrop-blur-2xl"
+      className="citrus-titlebar relative z-50 flex h-9 shrink-0 select-none items-center justify-end px-2"
     >
-      <span data-tauri-drag-region className="mr-auto text-[10px] tracking-wide text-white/50">
-        LEILA
+      <span data-tauri-drag-region className="mr-auto text-[10px] tracking-[.25em]">
+        IVLIME 2 &nbsp; / &nbsp; SYSTEM ONLINE
       </span>
       <div className="flex items-center gap-0.5">
         <WinButton onClick={() => win.minimize()} label="Minimize">
@@ -31,7 +31,7 @@ function WinButton({ children, onClick, label, danger }: { children: React.React
     <button
       aria-label={label}
       onClick={onClick}
-      className={`grid h-7 w-9 place-items-center rounded-sm text-white/45 transition-colors duration-150 hover:text-white ${
+      className={`citrus-win-button grid h-7 w-9 place-items-center rounded-md transition-colors duration-150 ${
         danger ? "hover:bg-red-600/90" : "hover:bg-white/10"
       }`}
     >

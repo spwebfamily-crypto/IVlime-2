@@ -1,5 +1,6 @@
 import { Gamepad2, Library, Settings2 } from "lucide-react";
 import { motion } from "motion/react";
+import logo from "../assets/ivlime2.svg";
 
 export type Screen = "play" | "library" | "settings";
 
@@ -12,6 +13,7 @@ const tabs = [
 export function SideRail({ screen, navigate, version }: { screen: Screen; navigate: (s: Screen) => void; version?: string }) {
   return (
     <aside className="launcher-rail">
+      <button className="citrus-rail-brand" aria-label="IVlime 2 home" onClick={() => navigate("play")}><img src={logo} alt="" /><span>IV<span>lime</span></span></button>
       <nav className="nav-capsule" aria-label="Main navigation">
         {tabs.map((t) => (
           <button key={t.id} aria-label={t.label} aria-current={screen === t.id ? "page" : undefined} onClick={() => navigate(t.id)}>
@@ -22,7 +24,7 @@ export function SideRail({ screen, navigate, version }: { screen: Screen; naviga
         ))}
       </nav>
       <span className="rail-version">
-        LEILA
+        IVLIME 2
         <br />
         {version ?? ""}
       </span>

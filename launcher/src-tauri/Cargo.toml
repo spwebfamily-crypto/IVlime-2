@@ -1,6 +1,6 @@
 [package]
 name = "ivlime2"
-version = "0.1.0"
+version = "0.2.0"
 description = "IVlime 2 launcher based on Leila"
 authors = ["spwebfamily-crypto", "tshado"]
 license = "GPL-3.0-or-later"

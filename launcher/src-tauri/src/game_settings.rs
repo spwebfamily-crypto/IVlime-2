@@ -74,6 +74,7 @@ pub fn set(xml: &mut String, path: &str, value: &str) -> bool {
     let Some(at) = xml[from..to].find(&pattern) else { return false };
     let start = from + at + pattern.len();
     let Some(len) = xml[start..to].find('"') else { return false };
+    if &xml[start..start + len] == value { return false; }
     xml.replace_range(start..start + len, value);
     true
 }
@@ -91,16 +92,21 @@ pub fn apply(data_dir: &Path, o: &Options) -> Result<usize, String> {
     let mut written = 0;
     for file in files(data_dir) {
         let mut xml = std::fs::read_to_string(&file).map_err(|e| e.to_string())?;
-        let backup = file.with_extension("xml.original");
-        if !backup.exists() {
-            let _ = std::fs::write(&backup, &xml);
-        }
+        let original = xml.clone();
+        let mut changed = 0;
         for (path, value) in values(o) {
             if set(&mut xml, path, &value) {
-                written += 1;
+                changed += 1;
             }
         }
-        std::fs::write(&file, xml).map_err(|e| e.to_string())?;
+        if changed > 0 {
+            let backup = file.with_extension("xml.original");
+            if !backup.exists() {
+                std::fs::write(&backup, original).map_err(|e| e.to_string())?;
+            }
+            std::fs::write(&file, xml).map_err(|e| e.to_string())?;
+            written += changed;
+        }
     }
     Ok(written)
 }
@@ -115,10 +121,30 @@ mod tests {
             "<root><video><uiResolution><width value=\"3840\"/><height value=\"2160\"/></uiResolution></video><advancedGraphics><lodScale value=\"1.000000\"/></advancedGraphics></root>",
         );
         assert!(set(&mut xml, "video/uiResolution/width", "1920"));
+        assert!(!set(&mut xml, "video/uiResolution/width", "1920"));
         assert!(set(&mut xml, "advancedGraphics/lodScale", "0.700000"));
         assert!(!set(&mut xml, "advancedGraphics/missing", "1"));
         assert!(xml.contains("<width value=\"1920\"/>"));
         assert!(xml.contains("<height value=\"2160\"/>"));
         assert!(xml.contains("<lodScale value=\"0.700000\"/>"));
+    }
+
+    #[test]
+    fn applying_twice_does_not_rewrite_unchanged_settings() {
+        let root = std::env::temp_dir().join(format!("ivlime2-settings-test-{}", std::process::id()));
+        let settings_dir = root.join("title").join("storage").join("settings");
+        std::fs::create_dir_all(&settings_dir).unwrap();
+        let file = settings_dir.join("settings.xml");
+        std::fs::write(&file, "<root><video><uiResolution><width value=\"3840\"/></uiResolution></video></root>").unwrap();
+        let options = Options::default();
+        assert_eq!(apply(&root, &options).unwrap(), 1);
+        let mut permissions = std::fs::metadata(&file).unwrap().permissions();
+        permissions.set_readonly(true);
+        std::fs::set_permissions(&file, permissions).unwrap();
+        assert_eq!(apply(&root, &options).unwrap(), 0);
+        let mut permissions = std::fs::metadata(&file).unwrap().permissions();
+        permissions.set_readonly(false);
+        std::fs::set_permissions(&file, permissions).unwrap();
+        std::fs::remove_dir_all(&root).unwrap();
     }
 }
