@@ -34,7 +34,7 @@ export function UpdateBar({ progress, busy }: { progress: Progress | null; busy:
         <motion.div className="update-bar" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>
           <span className="update-dot" />
           <div className="update-text">
-            <strong>Leila {update.version} is available</strong>
+            <strong>IVlime 2 {update.version} is available</strong>
             <span>{error || (installing ? (pct != null ? `Downloading ${pct}%` : "Downloading") : firstLine || "A new version is ready to install.")}</span>
           </div>
           {installing && pct != null && (

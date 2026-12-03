@@ -1,5 +1,7 @@
 # IVlime 2 v0.2.0 — edição Matrix
 
+**Repositório do projeto:** [spwebfamily-crypto/IVlime-2](https://github.com/spwebfamily-crypto/IVlime-2). O IVlime 2 é mantido como projeto independente, com os créditos da base Leila abaixo.
+
 IVlime 2 é um launcher Windows para experimentar o port de uma cópia própria do jogo. O executável local [IVlime-2.exe](IVlime-2.exe) reúne a interface e o motor preparado neste projeto. **Os arquivos do jogo não estão incluídos.**
 
 ## Iniciar

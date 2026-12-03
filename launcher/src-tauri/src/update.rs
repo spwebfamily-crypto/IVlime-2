@@ -5,8 +5,8 @@ use sha2::{Digest, Sha256};
 use std::path::{Path, PathBuf};
 use tauri::AppHandle;
 
-const REPO: &str = "tshadofr/Leila";
-const ASSET: &str = "leila.exe";
+const REPO: &str = "spwebfamily-crypto/IVlime-2";
+const ASSET: &str = "IVlime-2.exe";
 
 #[derive(Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -58,10 +58,6 @@ pub fn newer(remote: &str, local: &str) -> bool {
 }
 
 pub fn check() -> Option<Update> {
-    // This derivative must never replace itself with an upstream Leila release.
-    if REPO == "tshadofr/Leila" {
-        return None;
-    }
     let url = format!("https://api.github.com/repos/{REPO}/releases/latest");
     let mut response = download::agent()
         .get(&url)
@@ -119,13 +115,10 @@ pub fn clean_up() {
 }
 
 pub fn install(app: &AppHandle) -> Result<PathBuf, String> {
-    if REPO == "tshadofr/Leila" {
-        return Err("IVlime 2 updates are not published yet.".into());
-    }
     let update = check().ok_or("No update found.")?;
     let exe = std::env::current_exe().map_err(|e| e.to_string())?;
     let fresh = exe.with_extension("new.exe");
-    let label = format!("Downloading Leila {}", update.version);
+    let label = format!("Downloading IVlime 2 {}", update.version);
     let mut report = |got: u64, total: u64| {
         emit_progress(app, "update", &label, format!("{:.1} of {:.1} MB", got as f64 / 1_048_576.0, total as f64 / 1_048_576.0), got, total);
     };
@@ -141,10 +134,10 @@ pub fn install(app: &AppHandle) -> Result<PathBuf, String> {
     }
     let old = old_copy(&exe);
     let _ = std::fs::remove_file(&old);
-    std::fs::rename(&exe, &old).map_err(|e| format!("could not replace Leila: {e}"))?;
+    std::fs::rename(&exe, &old).map_err(|e| format!("could not replace IVlime 2: {e}"))?;
     if let Err(e) = std::fs::rename(&fresh, &exe) {
         let _ = std::fs::rename(&old, &exe);
-        return Err(format!("could not replace Leila: {e}"));
+        return Err(format!("could not replace IVlime 2: {e}"));
     }
     Ok(exe)
 }

@@ -2,6 +2,8 @@
 
 **Guia em português:** [read.md](read.md).
 
+**Project repository:** [spwebfamily-crypto/IVlime-2](https://github.com/spwebfamily-crypto/IVlime-2). IVlime 2 is maintained as an independent project; its Leila base remains credited below.
+
 IVlime 2 is a Windows launcher and compatibility-port experiment based on [Leila](https://github.com/tshadofr/Leila), with research from [IVlime 1.0](https://github.com/spwebfamily-crypto/IVlime-1.0). The launcher bundles the open-source engine in one EXE. It does **not** contain the game or its assets. Select your own game folder once, then use Play.
 
 **Current state:** the launcher has isolated IVlime 2 configuration, cache and save locations, a conservative NVIDIA 6 GB profile, and DirectX 12. The 6 GB profile is experimental. The targets of 30 rendered FPS and 60 presented FPS with 2x frame generation have **not** been validated. Do not treat generated frames as rendered frames. AMD, Intel and Vulkan are outside this first preview.
